@@ -134,7 +134,8 @@ export default {
     // API paths that do not require a session. Every other /api path returns 401 without one.
     // Frontend paths are not listed here: the apps are served without a session (their sign in page lives
     // inside the SPA) and FrontendAssetsService gates the role-restricted ones.
-    publicPaths: ['/api/health', '/api/meta'],
+    // /api/setup/admin/status proves its caller with the setup key instead (AdminSetupService.status).
+    publicPaths: ['/api/health', '/api/meta', '/api/setup/admin/status'],
     // API path prefixes that carry their own authentication instead of a session: /api/internal/ is guarded by
     // InternalAuthService (Cloud Scheduler's Google OIDC token) for the whole prefix.
     publicPathPrefixes: ['/api/internal/'],

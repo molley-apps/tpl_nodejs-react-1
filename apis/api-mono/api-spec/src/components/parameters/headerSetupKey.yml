@@ -1,0 +1,8 @@
+in: header
+name: x-setup-key
+schema:
+  type: string
+  minLength: 16
+  maxLength: 200
+required: true
+description: The environment's one-time setup key (ADMIN_SETUP_KEY), held by Molley

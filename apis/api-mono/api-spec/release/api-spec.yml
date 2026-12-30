@@ -798,6 +798,44 @@ paths:
           description: Not Acceptable
       x-passRequest: true
       x-permission: apiSetupAdminCreate
+  /setup/admin/status:
+    get:
+      tags:
+        - Setup
+      summary: Get status, from admin, from setup
+      description: |
+        For Molley's Launchpad, which holds the setup key and shows the owner whether the administrator link is still
+        needed. No session: the caller proves itself with the setup key in the x-setup-key header, so nobody else can
+        learn whether the environment is still unclaimed. 403 for a wrong key, 404 when the environment has no key.
+      operationId: setupAdminStatusGet
+      parameters:
+        - $ref: '#/components/parameters/HeaderSetupKey'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SetupAdminStatus'
+              examples:
+                default:
+                  value:
+                    hasAdministrator: true
+                    claimedAt: '2026-12-28T08:02:00Z'
+                    claimedByEmail: ada.lovelace@example.com
+                empty:
+                  value:
+                    hasAdministrator: false
+          description: OK
+        '400':
+          description: Bad Request
+        '401':
+          description: Unauthorized
+        '403':
+          description: Forbidden
+        '406':
+          description: Not Acceptable
+      x-passRequest: true
+      x-permission: apiSetupAdminStatusRead
   /user/current:
     get:
       tags:
@@ -864,6 +902,15 @@ paths:
       x-permission: apiUserCurrentUpdate
 components:
   parameters:
+    HeaderSetupKey:
+      in: header
+      name: x-setup-key
+      schema:
+        type: string
+        minLength: 16
+        maxLength: 200
+      required: true
+      description: The environment's one-time setup key (ADMIN_SETUP_KEY), held by Molley
     PathId:
       in: path
       name: id
@@ -1360,6 +1407,21 @@ components:
           minLength: 16
           maxLength: 200
           description: The environment's one-time setup key (ADMIN_SETUP_KEY), handed to the owner by Molley
+    SetupAdminStatus:
+      type: object
+      required:
+        - hasAdministrator
+      properties:
+        hasAdministrator:
+          type: boolean
+          description: Whether any user holds SUPER_ADMIN right now. While true the setup key is refused.
+        claimedAt:
+          type: string
+          format: date-time
+          description: When the setup key was last used to become administrator; absent when it never was
+        claimedByEmail:
+          type: string
+          description: The email of the account that last used the setup key; absent when it never was
     UserAutocomplete:
       type: object
       required:

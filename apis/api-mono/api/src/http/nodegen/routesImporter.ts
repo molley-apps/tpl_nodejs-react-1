@@ -9,6 +9,7 @@ import healthRoutes from './routes/healthRoutes';
 import internalNameRoutes from './routes/internalNameRoutes';
 import metaRoutes from './routes/metaRoutes';
 import setupRoutes from './routes/setupRoutes';
+import setupStatusRoutes from './routes/setupStatusRoutes';
 import userRoutes from './routes/userRoutes';
 
 export interface RoutesImporter {
@@ -37,6 +38,8 @@ export default function (app: express.Application, options: RoutesImporter = {ba
   app.use(basePath + '/meta', metaRoutes());
 
   app.use(basePath + '/setup', setupRoutes());
+
+  app.use(basePath + '/setup', setupStatusRoutes());
 
   app.use(basePath + '/user', userRoutes());
 

@@ -7,6 +7,7 @@ import { buildHttpOptions } from '@/utils/buildHttpOptions';
 import AuthEmailService from '@/services/AuthEmailService';
 import EmailService from '@/services/EmailService';
 import { SYSTEM_SUPER_ADMIN } from '@/constants/ROLES';
+import config from '@/config';
 
 jest.mock('@/services/AuthEmailService', () => ({
   __esModule: true,
@@ -388,6 +389,57 @@ describe('Authentication (integration)', () => {
       expect(res.status).toBe(409);
       expect(res.body.code).toBe('EMAIL_NOT_CONFIGURED');
       expect(AuthEmailService.sendPasswordReset).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('administrator setup key', () => {
+    const KEY = 'setup-key-of-this-environment-0123456789';
+    const status = (key?: string) => {
+      const call = request(app).get('/api/setup/admin/status');
+      return key === undefined ? call : call.set('x-setup-key', key);
+    };
+
+    beforeAll(async () => {
+      config.auth.adminSetupKey = KEY;
+      await mongoose.connection.db!.collection('users').updateMany({}, { $set: { roles: [] } });
+    });
+
+    afterAll(() => {
+      config.auth.adminSetupKey = '';
+    });
+
+    it('tells only the holder of the key whether the environment has an administrator, without a session', async () => {
+      expect((await status()).status).toBe(403);
+      expect((await status('not-the-key-of-this-environment')).status).toBe(403);
+
+      const res = await status(KEY);
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual({ hasAdministrator: false });
+    });
+
+    it('records the claim, reports it, and refuses the key while the administrator exists', async () => {
+      const signUp = await request(app)
+        .post('/api/auth/sign-up/email')
+        .send({ name: 'Grace Hopper', firstName: 'Grace', lastName: 'Hopper', email: 'grace@example.com', password: 'correct-horse-battery-staple' });
+      const cookies = cookiesOf(signUp);
+
+      const claim = await request(app).post('/api/setup/admin').set('Cookie', cookies).send({ key: KEY });
+      expect(claim.status).toBe(200);
+      expect(claim.body.roles).toEqual([SYSTEM_SUPER_ADMIN]);
+
+      const res = await status(KEY);
+      expect(res.body).toEqual({ hasAdministrator: true, claimedAt: expect.any(String), claimedByEmail: 'grace@example.com' });
+      expect(await mongoose.connection.db!.collection('adminSetupEvents').countDocuments()).toBe(1);
+
+      const again = await request(app).post('/api/setup/admin').set('Cookie', cookies).send({ key: KEY });
+      expect(again.status).toBe(409);
+      expect(await mongoose.connection.db!.collection('adminSetupEvents').countDocuments()).toBe(1);
+    });
+
+    it('works again once nobody holds the role: the way back in', async () => {
+      await mongoose.connection.db!.collection('users').updateMany({}, { $set: { roles: [] } });
+
+      expect((await status(KEY)).body).toMatchObject({ hasAdministrator: false, claimedByEmail: 'grace@example.com' });
     });
   });
 });

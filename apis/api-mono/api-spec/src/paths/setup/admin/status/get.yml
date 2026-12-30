@@ -1,0 +1,18 @@
+summary: Whether this environment has an administrator
+description: |
+  For Molley's Launchpad, which holds the setup key and shows the owner whether the administrator link is still
+  needed. No session: the caller proves itself with the setup key in the x-setup-key header, so nobody else can
+  learn whether the environment is still unclaimed. 403 for a wrong key, 404 when the environment has no key.
+parameters:
+  - $ref: ../../../../components/parameters/headerSetupKey.yml
+responses:
+  '200':
+    content:
+      application/json:
+        schema:
+          $ref: ../../../../components/schemas/setup/admin/status/model.yml
+        examples:
+          default:
+            value: {"hasAdministrator":true,"claimedAt":"2026-12-28T08:02:00Z","claimedByEmail":"ada.lovelace@example.com"}
+          empty:
+            value: {"hasAdministrator":false}

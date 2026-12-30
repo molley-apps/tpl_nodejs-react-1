@@ -126,6 +126,91 @@
                       "running"
                     ]
                   }
+                },
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "name": "purge-expired-sessions",
+                        "description": "Deletes sessions that expired more than a day ago.",
+                        "cron": "0 3 * * *",
+                        "timezone": "Europe/London",
+                        "enabled": true,
+                        "defaultCron": "0 3 * * *",
+                        "defaultTimezone": "UTC",
+                        "orphaned": false,
+                        "running": false,
+                        "schedulerJobName": "app-dev-purge-expired-sessions",
+                        "lastRun": {
+                          "startedAt": "2026-12-30T03:00:01Z",
+                          "finishedAt": "2026-12-30T03:00:03Z",
+                          "status": "success",
+                          "durationMs": 1840,
+                          "by": "schedule",
+                          "result": {
+                            "deleted": 14
+                          }
+                        },
+                        "nextRunAt": "2026-12-31T03:00:00Z",
+                        "updatedAt": "2026-11-02T10:20:00Z"
+                      },
+                      {
+                        "name": "weekly-usage-digest",
+                        "description": "Emails every administrator a summary of sign ups and active users for the past seven days.",
+                        "cron": "30 7 * * 1",
+                        "timezone": "Europe/London",
+                        "enabled": true,
+                        "defaultCron": "0 8 * * 1",
+                        "defaultTimezone": "UTC",
+                        "orphaned": false,
+                        "running": true,
+                        "schedulerJobName": "app-dev-weekly-usage-digest",
+                        "lastRun": {
+                          "startedAt": "2026-12-28T07:30:00Z",
+                          "finishedAt": "2026-12-28T07:34:00Z",
+                          "status": "timed-out",
+                          "durationMs": 240000,
+                          "by": "schedule",
+                          "error": "The job did not finish within 240 seconds"
+                        },
+                        "nextRunAt": "2027-01-04T07:30:00Z",
+                        "updatedAt": "2026-12-01T14:05:00Z"
+                      },
+                      {
+                        "name": "sync-billing-records",
+                        "description": "Pulls the latest invoices from the payment provider.",
+                        "cron": "*/15 * * * *",
+                        "timezone": "UTC",
+                        "enabled": false,
+                        "defaultCron": "*/15 * * * *",
+                        "defaultTimezone": "UTC",
+                        "orphaned": false,
+                        "running": false,
+                        "lastRun": {
+                          "startedAt": "2026-12-11T16:15:00Z",
+                          "finishedAt": "2026-12-11T16:15:02Z",
+                          "status": "failed",
+                          "durationMs": 2210,
+                          "by": "ada.lovelace@example.com",
+                          "error": "App secret STRIPE_SECRET_KEY is not set"
+                        }
+                      },
+                      {
+                        "name": "legacy-export",
+                        "description": "This job is no longer in the code.",
+                        "cron": "0 0 1 * *",
+                        "timezone": "UTC",
+                        "enabled": false,
+                        "defaultCron": "0 0 1 * *",
+                        "defaultTimezone": "UTC",
+                        "orphaned": true,
+                        "running": false
+                      }
+                    ]
+                  },
+                  "empty": {
+                    "value": []
+                  }
                 }
               }
             },
@@ -594,6 +679,32 @@
                       "updatedAt"
                     ]
                   }
+                },
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "key": "ANTHROPIC_API_KEY",
+                        "description": "Anthropic API key used by the summariser",
+                        "valueLast4": "x9Qa",
+                        "updatedAt": "2026-11-18T10:42:00Z"
+                      },
+                      {
+                        "key": "STRIPE_SECRET_KEY",
+                        "description": "Stripe secret key for taking payments",
+                        "valueLast4": "4f2K",
+                        "updatedAt": "2026-10-05T08:13:00Z"
+                      },
+                      {
+                        "key": "GOOGLE_MAPS_SERVER_KEY",
+                        "valueLast4": "Zz81",
+                        "updatedAt": "2026-12-22T17:30:00Z"
+                      }
+                    ]
+                  },
+                  "empty": {
+                    "value": []
+                  }
                 }
               }
             },
@@ -965,6 +1076,32 @@
                     "configured",
                     "verified"
                   ]
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "configured": true,
+                      "verified": true,
+                      "provider": "resend",
+                      "host": "smtp.resend.com",
+                      "port": 465,
+                      "secure": true,
+                      "username": "resend",
+                      "fromAddress": "hello@example.com",
+                      "fromName": "App Template",
+                      "replyTo": "support@example.com",
+                      "passwordLast4": "a81c",
+                      "verifiedAt": "2026-11-02T10:31:00Z",
+                      "lastSendAt": "2026-12-30T08:57:00Z",
+                      "updatedAt": "2026-11-02T10:30:00Z"
+                    }
+                  },
+                  "empty": {
+                    "value": {
+                      "configured": false,
+                      "verified": false
+                    }
+                  }
                 }
               }
             },
@@ -1453,6 +1590,165 @@
                       }
                     }
                   }
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "meta": {
+                        "totalResultCount": 48,
+                        "offset": 0,
+                        "limit": 25
+                      },
+                      "data": [
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e500",
+                          "firstName": "Ada",
+                          "lastName": "Lovelace",
+                          "name": "Ada Lovelace",
+                          "email": "ada.lovelace@example.com",
+                          "emailVerified": true,
+                          "roles": [
+                            "SUPER_ADMIN"
+                          ],
+                          "createdAt": "2026-01-12T09:14:00Z",
+                          "updatedAt": "2026-01-12T09:14:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e501",
+                          "firstName": "Grace",
+                          "lastName": "Hopper",
+                          "name": "Grace Hopper",
+                          "email": "grace.hopper@example.com",
+                          "emailVerified": true,
+                          "roles": [],
+                          "createdAt": "2026-02-03T16:40:00Z",
+                          "updatedAt": "2026-02-03T16:40:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e502",
+                          "firstName": "Alan",
+                          "lastName": "Turing",
+                          "name": "Alan Turing",
+                          "email": "alan.turing@example.com",
+                          "emailVerified": true,
+                          "roles": [],
+                          "createdAt": "2026-02-19T08:05:00Z",
+                          "updatedAt": "2026-02-19T08:05:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e503",
+                          "firstName": "Katherine",
+                          "lastName": "Johnson",
+                          "name": "Katherine Johnson",
+                          "email": "katherine.johnson@example.com",
+                          "emailVerified": false,
+                          "roles": [],
+                          "createdAt": "2026-03-01T11:22:00Z",
+                          "updatedAt": "2026-03-01T11:22:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e504",
+                          "firstName": "Maximilian-Alexander",
+                          "lastName": "Featherstonehaugh-Cholmondeley",
+                          "name": "Maximilian-Alexander Featherstonehaugh-Cholmondeley",
+                          "email": "maximilianalexander.featherstonehaughcholmondeley@example.com",
+                          "emailVerified": true,
+                          "roles": [],
+                          "createdAt": "2026-03-14T19:48:00Z",
+                          "updatedAt": "2026-03-14T19:48:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e505",
+                          "firstName": "Linus",
+                          "lastName": "Torvalds",
+                          "name": "Linus Torvalds",
+                          "email": "linus.torvalds@example.com",
+                          "emailVerified": true,
+                          "roles": [],
+                          "createdAt": "2026-04-02T07:30:00Z",
+                          "updatedAt": "2026-04-02T07:30:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e506",
+                          "firstName": "Margaret",
+                          "lastName": "Hamilton",
+                          "name": "Margaret Hamilton",
+                          "email": "margaret.hamilton@example.com",
+                          "emailVerified": true,
+                          "roles": [
+                            "SUPER_ADMIN"
+                          ],
+                          "createdAt": "2026-04-21T13:02:00Z",
+                          "updatedAt": "2026-04-21T13:02:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e507",
+                          "firstName": "Tim",
+                          "lastName": "Berners-Lee",
+                          "name": "Tim Berners-Lee",
+                          "email": "tim.bernerslee@example.com",
+                          "emailVerified": false,
+                          "roles": [],
+                          "createdAt": "2026-05-09T10:11:00Z",
+                          "updatedAt": "2026-05-09T10:11:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e508",
+                          "firstName": "Barbara",
+                          "lastName": "Liskov",
+                          "name": "Barbara Liskov",
+                          "email": "barbara.liskov@example.com",
+                          "emailVerified": true,
+                          "roles": [],
+                          "createdAt": "2026-06-17T15:55:00Z",
+                          "updatedAt": "2026-06-17T15:55:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e509",
+                          "firstName": "Dennis",
+                          "lastName": "Ritchie",
+                          "name": "Dennis Ritchie",
+                          "email": "dennis.ritchie@example.com",
+                          "emailVerified": true,
+                          "roles": [],
+                          "createdAt": "2026-07-04T12:00:00Z",
+                          "updatedAt": "2026-07-04T12:00:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e510",
+                          "firstName": "Hedy",
+                          "lastName": "Lamarr",
+                          "name": "Hedy Lamarr",
+                          "email": "hedy.lamarr@example.com",
+                          "emailVerified": true,
+                          "roles": [],
+                          "createdAt": "2026-08-23T18:36:00Z",
+                          "updatedAt": "2026-08-23T18:36:00Z"
+                        },
+                        {
+                          "_id": "66f1a0c2e4b0a1b2c3d4e511",
+                          "firstName": "Edsger",
+                          "lastName": "Dijkstra",
+                          "name": "Edsger Dijkstra",
+                          "email": "edsger.dijkstra@example.com",
+                          "emailVerified": false,
+                          "roles": [],
+                          "createdAt": "2026-09-30T06:45:00Z",
+                          "updatedAt": "2026-09-30T06:45:00Z"
+                        }
+                      ]
+                    }
+                  },
+                  "empty": {
+                    "value": {
+                      "meta": {
+                        "totalResultCount": 0,
+                        "offset": 0,
+                        "limit": 25
+                      },
+                      "data": []
+                    }
+                  }
                 }
               }
             },
@@ -1870,6 +2166,33 @@
                       }
                     }
                   }
+                },
+                "examples": {
+                  "default": {
+                    "value": [
+                      {
+                        "_id": "66f1b7d0e4b0a1b2c3d4e901",
+                        "userId": "66f1a0c2e4b0a1b2c3d4e500",
+                        "createdAt": "2026-12-28T08:02:00Z",
+                        "updatedAt": "2026-12-30T09:15:00Z",
+                        "expiresAt": "2027-01-04T08:02:00Z",
+                        "ipAddress": "203.0.113.24",
+                        "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+                      },
+                      {
+                        "_id": "66f1b7d0e4b0a1b2c3d4e902",
+                        "userId": "66f1a0c2e4b0a1b2c3d4e500",
+                        "createdAt": "2026-12-20T19:40:00Z",
+                        "updatedAt": "2026-12-29T21:03:00Z",
+                        "expiresAt": "2026-12-27T19:40:00Z",
+                        "ipAddress": "198.51.100.7",
+                        "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1"
+                      }
+                    ]
+                  },
+                  "empty": {
+                    "value": []
+                  }
                 }
               }
             },
@@ -1924,6 +2247,13 @@
                   "properties": {
                     "http": {
                       "type": "boolean"
+                    }
+                  }
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "http": true
                     }
                   }
                 }
@@ -2072,6 +2402,24 @@
                           "type": "boolean",
                           "description": "Outgoing email is configured and verified, so password reset and magic links work"
                         }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "appName": "App Template",
+                      "features": {
+                        "email": true
+                      }
+                    }
+                  },
+                  "emailOff": {
+                    "value": {
+                      "appName": "App Template",
+                      "features": {
+                        "email": false
                       }
                     }
                   }
@@ -2261,6 +2609,103 @@
       "endpointName": "setup",
       "groupName": "setup"
     },
+    "/setup/admin/status": {
+      "get": {
+        "tags": [
+          "Setup"
+        ],
+        "summary": "Get status, from admin, from setup",
+        "description": "For Molley's Launchpad, which holds the setup key and shows the owner whether the administrator link is still\nneeded. No session: the caller proves itself with the setup key in the x-setup-key header, so nobody else can\nlearn whether the environment is still unclaimed. 403 for a wrong key, 404 when the environment has no key.\n",
+        "operationId": "setupAdminStatusGet",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "x-setup-key",
+            "schema": {
+              "type": "string",
+              "minLength": 16,
+              "maxLength": 200
+            },
+            "required": true,
+            "description": "The environment's one-time setup key (ADMIN_SETUP_KEY), held by Molley"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "hasAdministrator"
+                  ],
+                  "properties": {
+                    "hasAdministrator": {
+                      "type": "boolean",
+                      "description": "Whether any user holds SUPER_ADMIN right now. While true the setup key is refused."
+                    },
+                    "claimedAt": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "When the setup key was last used to become administrator; absent when it never was"
+                    },
+                    "claimedByEmail": {
+                      "type": "string",
+                      "description": "The email of the account that last used the setup key; absent when it never was"
+                    }
+                  }
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "hasAdministrator": true,
+                      "claimedAt": "2026-12-28T08:02:00Z",
+                      "claimedByEmail": "ada.lovelace@example.com"
+                    }
+                  },
+                  "empty": {
+                    "value": {
+                      "hasAdministrator": false
+                    }
+                  }
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "406": {
+            "description": "Not Acceptable"
+          }
+        },
+        "x-passRequest": true,
+        "x-permission": "apiSetupAdminStatusRead",
+        "x-request-definitions": {
+          "header": {
+            "name": "SetupAdminStatusGetHeaders",
+            "params": [
+              "components.parameters.HeaderSetupKey"
+            ],
+            "interfaceText": {
+              "outputString": "\nexport interface SetupAdminStatusGetHeaders {\n    /**\n     * The environment's one-time setup key (ADMIN_SETUP_KEY), held by Molley\n     */\n    \"x-setup-key\": string;\n}\n\n"
+            }
+          }
+        },
+        "x-response-definitions": {
+          "200": "SetupAdminStatus"
+        }
+      },
+      "endpointName": "setup",
+      "groupName": "setup"
+    },
     "/user/current": {
       "get": {
         "tags": [
@@ -2330,6 +2775,23 @@
                     "updatedAt": {
                       "type": "string",
                       "format": "date-time"
+                    }
+                  }
+                },
+                "examples": {
+                  "default": {
+                    "value": {
+                      "_id": "66f1a0c2e4b0a1b2c3d4e500",
+                      "firstName": "Ada",
+                      "lastName": "Lovelace",
+                      "name": "Ada Lovelace",
+                      "email": "ada.lovelace@example.com",
+                      "emailVerified": true,
+                      "roles": [
+                        "SUPER_ADMIN"
+                      ],
+                      "createdAt": "2026-01-12T09:14:00Z",
+                      "updatedAt": "2026-01-12T09:14:00Z"
                     }
                   }
                 }
@@ -2543,6 +3005,17 @@
   },
   "components": {
     "parameters": {
+      "HeaderSetupKey": {
+        "in": "header",
+        "name": "x-setup-key",
+        "schema": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 200
+        },
+        "required": true,
+        "description": "The environment's one-time setup key (ADMIN_SETUP_KEY), held by Molley"
+      },
       "PathId": {
         "in": "path",
         "name": "id",
@@ -3544,6 +4017,27 @@
           }
         }
       },
+      "SetupAdminStatus": {
+        "type": "object",
+        "required": [
+          "hasAdministrator"
+        ],
+        "properties": {
+          "hasAdministrator": {
+            "type": "boolean",
+            "description": "Whether any user holds SUPER_ADMIN right now. While true the setup key is refused."
+          },
+          "claimedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the setup key was last used to become administrator; absent when it never was"
+          },
+          "claimedByEmail": {
+            "type": "string",
+            "description": "The email of the account that last used the setup key; absent when it never was"
+          }
+        }
+      },
       "UserAutocomplete": {
         "type": "object",
         "required": [
@@ -4111,6 +4605,18 @@
       "name": "SetupAdminPostPost",
       "content": {
         "outputString": "\nexport interface SetupAdminPostPost {\n    /**\n     * The environment's one-time setup key (ADMIN_SETUP_KEY), handed to the owner by Molley\n     */\n    key: string;\n}\n\n"
+      }
+    },
+    {
+      "name": "SetupAdminStatus",
+      "content": {
+        "outputString": "\nexport interface SetupAdminStatus {\n    /**\n     * When the setup key was last used to become administrator; absent when it never was\n     */\n    claimedAt?: Date;\n    /**\n     * The email of the account that last used the setup key; absent when it never was\n     */\n    claimedByEmail?: string;\n    /**\n     * Whether any user holds SUPER_ADMIN right now. While true the setup key is refused.\n     */\n    hasAdministrator: boolean;\n}\n\n"
+      }
+    },
+    {
+      "name": "SetupAdminStatusGetHeaders",
+      "content": {
+        "outputString": "\nexport interface SetupAdminStatusGetHeaders {\n    /**\n     * The environment's one-time setup key (ADMIN_SETUP_KEY), held by Molley\n     */\n    \"x-setup-key\": string;\n}\n\n"
       }
     },
     {

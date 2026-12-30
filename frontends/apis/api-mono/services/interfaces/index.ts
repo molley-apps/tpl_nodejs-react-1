@@ -38,6 +38,8 @@ export type { Meta } from './Meta';
 export type { MetaFeatures } from './MetaFeatures';
 export type { SetupAdminPost } from './SetupAdminPost';
 export type { SetupAdminPostPost } from './SetupAdminPostPost';
+export type { SetupAdminStatus } from './SetupAdminStatus';
+export type { SetupAdminStatusGetHeaders } from './SetupAdminStatusGetHeaders';
 export type { User } from './User';
 export type { UserAutocomplete } from './UserAutocomplete';
 export type { UserAutocompletes } from './UserAutocompletes';

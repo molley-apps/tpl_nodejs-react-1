@@ -39,6 +39,8 @@ export { Meta } from './Meta';
 export { MetaFeatures } from './MetaFeatures';
 export { SetupAdminPost } from './SetupAdminPost';
 export { SetupAdminPostPost } from './SetupAdminPostPost';
+export { SetupAdminStatus } from './SetupAdminStatus';
+export { SetupAdminStatusGetHeaders } from './SetupAdminStatusGetHeaders';
 export { User } from './User';
 export { UserAutocomplete } from './UserAutocomplete';
 export { UserAutocompletes } from './UserAutocompletes';
