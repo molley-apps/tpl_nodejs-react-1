@@ -6,3 +6,8 @@ responses:
       application/json:
         schema:
           $ref: ../../../../components/schemas/admin/settings/email/model.yml
+        examples:
+          default:
+            value: {"configured":true,"verified":true,"provider":"resend","host":"smtp.resend.com","port":465,"secure":true,"username":"resend","fromAddress":"hello@example.com","fromName":"App Template","replyTo":"support@example.com","passwordLast4":"a81c","verifiedAt":"2026-11-02T10:31:00Z","lastSendAt":"2026-12-30T08:57:00Z","updatedAt":"2026-11-02T10:30:00Z"}
+          empty:
+            value: {"configured":false,"verified":false}

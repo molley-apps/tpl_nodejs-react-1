@@ -1,6 +1,7 @@
 {
   "manifestVersion": 1,
   "template": "tpl_nodejs-react-1",
+  "templateVersion": 1,
   "description": "One Cloud Run service: an OpenAPI-generated Express API with Better Auth that also serves the React frontends from a private GCS bucket.",
   "capabilities": ["email-settings", "scheduled-jobs", "app-secrets"],
   "services": [
@@ -44,6 +45,27 @@
     "inputs": ["project_id", "region", "env", "app_name", "app_display_name", "app_url", "api_image", "noindex", "mongo_database", "secrets_version"],
     "secretInputs": ["mongo_host", "mongo_user", "mongo_password", "email_password"],
     "outputs": ["service_url", "service_name", "assets_bucket", "image_repository", "service_account", "secrets", "admin_setup_key"]
+  },
+  "verify": [
+    { "name": "api install", "path": "apis/api-mono/api", "command": "npm ci" },
+    { "name": "api build", "path": "apis/api-mono/api", "command": "npm run build" },
+    { "name": "api typecheck", "path": "apis/api-mono/api", "command": "npm run typecheck" },
+    { "name": "api lint", "path": "apis/api-mono/api", "command": "npm run lint" },
+    { "name": "api tests", "path": "apis/api-mono/api", "command": "npm run test:unit" },
+    { "name": "frontends install", "path": "frontends", "command": "pnpm install --frozen-lockfile" },
+    { "name": "frontends typecheck", "path": "frontends", "command": "pnpm -r typecheck" },
+    { "name": "frontends lint", "path": "frontends", "command": "pnpm -r lint" },
+    { "name": "frontends tests", "path": "frontends", "command": "pnpm -r test" },
+    { "name": "frontends build", "path": "frontends", "command": "pnpm -r build" }
+  ],
+  "preview": {
+    "spec": "apis/api-mono/api-spec/release/api-spec.yml",
+    "api": { "port": 8080, "prefix": "/api" },
+    "stubs": "frontends/preview/stubs.json",
+    "apps": [
+      { "name": "users", "path": "frontends/users", "command": "pnpm dev", "install": "pnpm install --frozen-lockfile", "url": "http://localhost:3004/users/", "screens": "frontends/users/preview/screens.json" },
+      { "name": "admin", "path": "frontends/admin", "command": "pnpm dev", "install": "pnpm install --frozen-lockfile", "url": "http://localhost:3005/admin/", "screens": "frontends/admin/preview/screens.json" }
+    ]
   },
   "env": {
     "plain": [

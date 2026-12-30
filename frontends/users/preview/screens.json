@@ -1,0 +1,39 @@
+{
+  "screens": [
+    {
+      "name": "home",
+      "path": "/"
+    },
+    {
+      "name": "home-api-down",
+      "path": "/",
+      "status": 500,
+      "match": "/health"
+    },
+    {
+      "name": "sign-in",
+      "path": "/",
+      "stubs": [
+        {
+          "method": "GET",
+          "path": "/api/auth/get-session",
+          "status": 200,
+          "body": null
+        }
+      ]
+    },
+    {
+      "name": "sign-in-email-off",
+      "path": "/",
+      "example": "emailOff",
+      "stubs": [
+        {
+          "method": "GET",
+          "path": "/api/auth/get-session",
+          "status": 200,
+          "body": null
+        }
+      ]
+    }
+  ]
+}

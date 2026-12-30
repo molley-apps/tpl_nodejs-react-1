@@ -153,6 +153,26 @@ import HealthService from 'apis/api-mono/services/HealthService';
 const health = await HealthService.healthGet();
 ```
 
+## UI preview
+
+Molley's code writer looks at the screens it builds before it opens a pull request. It runs both frontends with
+their normal `pnpm dev` against a mock of `apis/api-mono/api-spec/release/api-spec.yml` (no API, no database),
+opens every listed screen in a headless browser at phone, tablet and desktop width, and fails the change when a
+screen throws an error, calls an endpoint the spec does not describe, renders nothing or scrolls sideways. The
+`preview` block of `molley.json` tells it where everything is.
+
+Three things keep it working, and every new screen needs all three:
+
+- **Response examples in the spec.** The mock answers with the `examples` of each response
+  (`api-spec/src/paths/**/get.yml`): `default` holds realistic data, `empty` an empty list. Run `npm run build` in
+  `api-spec` after editing them.
+- **The screens files**, `frontends/users/preview/screens.json` and `frontends/admin/preview/screens.json`: one
+  entry per screen and state. `"example": "empty"` shows the empty state, `"status": 500` with `"match"` the error
+  state, `"loading": true` with `"match"` the loading state. A state that only appears after an action (a dialog, a
+  result) gets `"steps"`: `{ "click": "::-p-text(Save)" }` or `{ "fill": "#name", "value": "Ada" }`.
+- **`frontends/preview/stubs.json`**: fixed answers for routes that are not in the spec. Today that is the Better
+  Auth session, which is what signs the preview in. A screen entry can replace a stub (see `sign-in`).
+
 ## Creating a New API Endpoint
 
 This project follows **API-first development**: design your OpenAPI spec first, generate the server and client code, then implement the business logic.

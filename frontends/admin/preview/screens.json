@@ -1,0 +1,56 @@
+{
+  "screens": [
+    {
+      "name": "dashboard",
+      "path": "/"
+    },
+    {
+      "name": "users",
+      "path": "/users"
+    },
+    {
+      "name": "users-empty",
+      "path": "/users",
+      "example": "empty"
+    },
+    {
+      "name": "users-error",
+      "path": "/users",
+      "status": 500,
+      "match": "/admin/users"
+    },
+    {
+      "name": "users-loading",
+      "path": "/users",
+      "loading": true,
+      "match": "/admin/users"
+    },
+    {
+      "name": "schedules",
+      "path": "/schedules"
+    },
+    {
+      "name": "schedules-empty",
+      "path": "/schedules",
+      "example": "empty"
+    },
+    {
+      "name": "secrets",
+      "path": "/settings/secrets"
+    },
+    {
+      "name": "secrets-empty",
+      "path": "/settings/secrets",
+      "example": "empty"
+    },
+    {
+      "name": "email-settings",
+      "path": "/settings/email"
+    },
+    {
+      "name": "email-settings-not-configured",
+      "path": "/settings/email",
+      "example": "empty"
+    }
+  ]
+}

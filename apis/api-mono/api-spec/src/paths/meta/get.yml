@@ -9,3 +9,8 @@ responses:
       application/json:
         schema:
           $ref: ../../components/schemas/meta/model.yml
+        examples:
+          default:
+            value: {"appName":"App Template","features":{"email":true}}
+          emailOff:
+            value: {"appName":"App Template","features":{"email":false}}

@@ -4,3 +4,6 @@ responses:
       application/json:
         schema:
           $ref: ../../components/schemas/health/model.yml
+        examples:
+          default:
+            value: {"http":true}

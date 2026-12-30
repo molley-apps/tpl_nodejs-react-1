@@ -1,4 +1,4 @@
-import { Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Box } from '@mui/material';
+import { Drawer, List, ListItem, ListItemButton, ListItemIcon, ListItemText, Box, useMediaQuery } from '@mui/material';
 import { alpha } from '@mui/material/styles';
 import DashboardIcon from '@mui/icons-material/Dashboard';
 import PeopleIcon from '@mui/icons-material/People';
@@ -6,7 +6,7 @@ import EmailIcon from '@mui/icons-material/Email';
 import ScheduleIcon from '@mui/icons-material/Schedule';
 import KeyIcon from '@mui/icons-material/VpnKey';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useLayoutStore } from '@/store/layoutStore';
+import { SIDEBAR_DOCKED_QUERY, useLayoutStore } from '@/store/layoutStore';
 import { useUserStore } from '@/store/userStore';
 import { canAccessPath } from '@/utils/systemAccess';
 
@@ -24,7 +24,13 @@ const menuItems = [
 const Sidebar = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { sidebarOpen } = useLayoutStore();
+  const { sidebarOpen, toggleSidebar, closeSidebar } = useLayoutStore();
+  // Docked beside the page on a desktop; on a phone or tablet it opens over the page and closes once a page is picked.
+  const docked = useMediaQuery(SIDEBAR_DOCKED_QUERY);
+  const open = (path: string) => {
+    navigate(path);
+    if (!docked) closeSidebar();
+  };
   const { currentUser } = useUserStore();
   // Scoped staff roles only see the pages they may open (see utils/systemAccess).
   const visibleItems = menuItems.filter((item) => canAccessPath(currentUser?.roles, item.path));
@@ -34,8 +40,9 @@ const Sidebar = () => {
 
   return (
     <Drawer
-      variant="persistent"
+      variant={docked ? 'persistent' : 'temporary'}
       open={sidebarOpen}
+      onClose={toggleSidebar}
       sx={{
         flexShrink: 0,
         '& .MuiDrawer-paper': {
@@ -50,7 +57,7 @@ const Sidebar = () => {
             <ListItem key={item.text} disablePadding>
               <ListItemButton
                 selected={isSelected(item.path)}
-                onClick={() => navigate(item.path)}
+                onClick={() => open(item.path)}
                 sx={{
                   mx: 1,
                   borderRadius: 1,
